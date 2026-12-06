@@ -1,0 +1,5 @@
+export function adaptContent(raw){
+ const adaptItem=it=>({itemId:it.itemId,type:it.type,topic:it.topic||'knowledge',title:it.title??'',prompt:it.prompt,points:it.points||'',misuse:it.misuse||'',chart:it.bars?{bars:it.bars.map((b,i)=>({t:i,o:b[0],h:b[1],l:b[2],c:b[3]})),provenance:it.provenance,sourceMeta:null,tNote:'t 为序号，非时间'}:null,acceptable:it.type==='decision'?null:{bars:(it.acceptableBars||[]).slice(),options:it.options||[]},decisionOptions:it.type==='decision'?it.options:undefined,distractors:it.distractors||[],rubric:it.rubric||{},trendTilt:it.trendTilt??null,attributionHints:[],sourceRef:it.sourceRef||'',sourceRefText:it.sourceRef||'',itemVersion:1,rubricVersion:1,notes:{provenanceNote:it.provenanceNote||'',counterfactualNote:it.counterfactualNote||'',acceptableNote:it.acceptableNote||''}});
+ return {cards:raw.cards.map(adaptItem),items:raw.items.map(adaptItem),probabilityNotes:raw.probabilityNotes||[]};
+}
+export async function loadQuestions(){const raw=await fetch('data/content.json').then(r=>r.json());return adaptContent(raw)}

@@ -1,0 +1,3 @@
+export function validate(item,{selected,reason,confidence,option}){if(item.type==='recognition'&&selected===null)return '请先点选K线';if(item.type==='decision'&&!option)return '请选择一个处理方式';if(item.type!=='knowledge'&&(!reason||reason.trim().length<10))return '理由至少需要10个字';if(item.type!=='knowledge'&&(!confidence||confidence<1||confidence>5))return '请选择1–5的信心';return ''}
+export function judge(item,{selected,option}){if(item.type==='decision')return {result:'策略参考',ok:null};const ok=item.acceptable.bars.includes(Number(selected));return {result:ok?'识别命中':'未命中',ok}}
+export function feedback(item,judgement){return {level1:judgement.result,level2:item.rubric.level2||'回到图形结构，不把单根K线孤立解读。',level3:item.rubric.level3||'如果重来，先写出等待条件，再选择动作。'}}
